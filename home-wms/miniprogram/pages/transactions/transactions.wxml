@@ -1,0 +1,41 @@
+<view class="page safe-bottom">
+  <view class="page-head">
+    <view class="page-head__title">库存异动</view>
+    <view class="page-head__desc">长按一条记录，可以把库存还原到异动前</view>
+  </view>
+
+  <scroll-view class="tx-tabs" scroll-x>
+    <view wx:for="{{tabs}}" wx:key="key" class="tx-tab {{tab === item.key ? 'tx-tab--active' : ''}}" data-tab="{{item.key}}" bindtap="switchTab">{{item.label}}</view>
+  </scroll-view>
+
+  <view class="tx-filter card">
+    <input value="{{keyword}}" placeholder="按物品 / 分类 / 位置筛选" bindinput="onKeyword" />
+    <input value="{{memberKeyword}}" placeholder="按成员 openid 尾号筛选" bindinput="onMemberKeyword" />
+    <picker mode="date" value="{{date}}" bindchange="onDateChange">
+      <view class="tx-filter__date">{{date || '按日期筛选'}}</view>
+    </picker>
+    <button wx:if="{{date}}" class="tx-filter__clear" bindtap="clearDate">清除日期</button>
+  </view>
+
+  <empty-state wx:if="{{!loading && filtered.length === 0}}" title="还没有异动" desc="新增入库、领用、卖出、过期处理都会出现在这里" />
+
+  <view wx:for="{{filtered}}" wx:key="_id" class="card tx-card" bindtap="openItem" catchlongpress="restore" data-item-id="{{item.itemId}}" data-id="{{item._id}}" data-type="{{item.type}}" data-restored="{{item.restoredByTransactionId || item.restoredAt}}">
+    <view class="tx-card__top">
+      <view class="tx-card__type tx-card__type--{{item.typeColor}}">{{item.typeLabel}}</view>
+      <view class="tx-card__time">{{item.timeText}}</view>
+    </view>
+    <view class="tx-card__name">{{item.itemName || '库存记录'}}</view>
+    <view class="tx-card__meta">
+      <text>{{item.category || '其他'}}</text>
+      <text wx:if="{{item.location}}"> · {{item.location}}</text>
+      <text wx:if="{{item.quantityText}}"> · {{item.quantityText}}</text>
+      <text wx:if="{{item.reason || item.note}}"> · {{item.reason || item.note}}</text>
+    </view>
+    <view class="tx-card__meta tx-card__operator">
+      <text>操作人：</text>
+      <image class="tx-card__avatar" src="{{item.operatorAvatar}}" mode="aspectFill" />
+      <text>{{item.operatorText || '未知成员'}} · 数量：{{item.beforeQty}} → {{item.afterQty}}</text>
+    </view>
+    <view wx:if="{{item.restoredText}}" class="tx-card__restored">{{item.restoredText}}</view>
+  </view>
+</view>

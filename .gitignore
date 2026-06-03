@@ -1,0 +1,19 @@
+.DS_Store
+Thumbs.db
+
+# Local WeChat DevTools machine-specific settings
+project.private.config.json
+
+# Dependencies and generated packages
+node_modules/
+**/node_modules/
+miniprogram_npm/
+**/miniprogram_npm/
+
+# Archives and logs
+*.zip
+*.log
+npm-debug.log*
+
+# Test output
+coverage/

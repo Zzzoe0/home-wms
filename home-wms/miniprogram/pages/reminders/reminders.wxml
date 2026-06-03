@@ -1,0 +1,38 @@
+<view class="page safe-bottom">
+  <view class="reminder-head">
+    <view class="reminder-head__title">临期提醒</view>
+    <view class="reminder-head__desc">按时间和库存状态及时处理</view>
+  </view>
+
+  <scroll-view class="reminder-tabs" scroll-x enable-flex>
+    <view class="reminder-tabs__inner">
+      <view class="reminder-tab {{tab === 'soon' ? 'reminder-tab--active' : ''}}" data-tab="soon" bindtap="switchTab">30天内</view>
+      <view class="reminder-tab {{tab === 'urgent' ? 'reminder-tab--active' : ''}}" data-tab="urgent" bindtap="switchTab">7天内</view>
+      <view class="reminder-tab {{tab === 'expired' ? 'reminder-tab--active' : ''}}" data-tab="expired" bindtap="switchTab">已过期</view>
+      <view class="reminder-tab {{tab === 'safety' ? 'reminder-tab--active' : ''}}" data-tab="safety" bindtap="switchTab">需补货</view>
+      <view class="reminder-tab {{tab === 'idle' ? 'reminder-tab--active' : ''}}" data-tab="idle" bindtap="switchTab">闲置</view>
+      <view class="reminder-tab {{tab === 'all' ? 'reminder-tab--active' : ''}}" data-tab="all" bindtap="switchTab">全部</view>
+    </view>
+  </scroll-view>
+
+  <empty-state wx:if="{{!loading && filtered.length === 0}}" title="暂无提醒" desc="现在的库存状态很清爽" />
+
+  <view wx:for="{{filtered}}" wx:key="index" class="card reminder-card reminder-card--{{item.level}}" bindtap="openItem" data-id="{{item.item._id}}">
+    <image class="reminder-card__photo" src="{{item.item.photoUrl || (item.item.photoUrls && item.item.photoUrls[0]) || '/assets/icons/box.svg'}}" mode="aspectFill" />
+    <view class="reminder-card__body">
+      <view class="reminder-card__top">
+        <view class="reminder-card__name">{{item.item.itemName || item.item.name}}</view>
+        <view class="reminder-card__tag">{{item.title}}</view>
+      </view>
+      <view class="reminder-card__line">
+        <text wx:if="{{item.item.expiryDate}}">到期：{{item.item.expiryDate}}</text>
+        <text wx:else>{{item.item.categoryLevel2Name || item.item.category || '其他'}}</text>
+      </view>
+      <view class="reminder-card__line">
+        <text wx:if="{{item.item.locationLevel2Name || item.item.location}}">位置：{{item.item.locationLevel2Name || item.item.location}}</text>
+        <text wx:if="{{item.item.quantity !== undefined}}">　剩余：{{item.item.quantity}}{{item.item.unit || '件'}}</text>
+      </view>
+      <view class="reminder-card__message">{{item.message}}</view>
+    </view>
+  </view>
+</view>

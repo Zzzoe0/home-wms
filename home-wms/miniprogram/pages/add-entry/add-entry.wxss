@@ -1,0 +1,67 @@
+.add-entry-page {
+  background: #fbf4e6;
+}
+
+.add-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 18rpx 0 24rpx;
+  padding: 30rpx 26rpx;
+  border-radius: 32rpx;
+  background: #fff7e8;
+  border: 2rpx solid #eadfcd;
+}
+
+.add-hero__title {
+  color: #31583a;
+  font-size: 48rpx;
+  font-weight: 900;
+}
+
+.add-hero__desc {
+  margin-top: 10rpx;
+  color: #6f7d69;
+  font-size: 26rpx;
+}
+
+.add-hero__icon {
+  width: 92rpx;
+  height: 92rpx;
+}
+
+.entry-grid {
+  display: grid;
+  gap: 18rpx;
+}
+
+.entry-card {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  min-height: 138rpx;
+  padding: 24rpx;
+}
+
+.entry-card--primary {
+  background: #e8f1df;
+}
+
+.entry-card image {
+  flex: 0 0 72rpx;
+  width: 72rpx;
+  height: 72rpx;
+}
+
+.entry-card__title {
+  color: #26323a;
+  font-size: 32rpx;
+  font-weight: 900;
+}
+
+.entry-card__desc {
+  margin-top: 8rpx;
+  color: #7a8580;
+  font-size: 24rpx;
+  line-height: 1.4;
+}

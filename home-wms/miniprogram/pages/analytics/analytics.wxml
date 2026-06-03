@@ -1,0 +1,33 @@
+<view class="page safe-bottom">
+  <view class="page-head">
+    <view class="page-head__title">统计分析</view>
+    <view class="page-head__desc">先看清库存金额、提醒和最近异动趋势</view>
+  </view>
+
+  <view class="stats-grid">
+    <view wx:for="{{stats}}" wx:key="label" class="card stat-card">
+      <view class="stat-card__label">{{item.label}}</view>
+      <view class="stat-card__value">{{item.value}}<text>{{item.unit}}</text></view>
+      <view class="stat-card__delta">{{item.delta}}</view>
+    </view>
+  </view>
+
+  <view class="card value-card">
+    <view>
+      <view class="value-card__label">库存总金额</view>
+      <view class="value-card__money">{{totalValue}}</view>
+    </view>
+    <image src="/assets/icons/chart.svg" mode="aspectFit" />
+  </view>
+
+  <view class="card chart-card">
+    <view class="chart-card__title">最近 7 天异动</view>
+    <view class="bar-chart">
+      <view wx:for="{{bars}}" wx:key="day" class="bar-chart__item">
+        <view class="bar-chart__bar" style="height: {{item.height}}rpx;"></view>
+        <view class="bar-chart__value">{{item.value}}</view>
+        <view class="bar-chart__day">{{item.day}}</view>
+      </view>
+    </view>
+  </view>
+</view>

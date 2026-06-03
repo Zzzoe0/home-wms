@@ -1,0 +1,90 @@
+.page-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18rpx;
+  margin: 18rpx 4rpx 24rpx;
+}
+
+.page-head__title {
+  color: #26323a;
+  font-size: 44rpx;
+  font-weight: 900;
+}
+
+.page-head__desc {
+  margin-top: 8rpx;
+  color: #748173;
+  font-size: 25rpx;
+}
+
+.page-head__action {
+  flex: 0 0 auto;
+  padding: 12rpx 18rpx;
+  border-radius: 999rpx;
+  background: #fffdf7;
+  color: #4f7f54;
+  font-size: 24rpx;
+  font-weight: 900;
+}
+
+.location-row {
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+  margin-bottom: 16rpx;
+  padding: 20rpx;
+}
+
+.location-row__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 82rpx;
+  height: 82rpx;
+  border-radius: 18rpx;
+  background: rgba(255, 253, 247, 0.7);
+}
+
+.location-row__icon image {
+  width: 100%;
+  height: 100%;
+  border-radius: 18rpx;
+}
+
+.location-row__icon text {
+  color: #5f684f;
+  font-size: 34rpx;
+  font-weight: 900;
+}
+
+.location-row__body {
+  min-width: 0;
+  flex: 1;
+}
+
+.location-row__name {
+  overflow: hidden;
+  color: #243139;
+  font-size: 31rpx;
+  font-weight: 900;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.location-row__meta {
+  margin-top: 8rpx;
+  overflow: hidden;
+  color: #69757a;
+  font-size: 23rpx;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.location-row__count {
+  flex: 0 0 auto;
+  color: #2f643c;
+  font-size: 30rpx;
+  font-weight: 900;
+}

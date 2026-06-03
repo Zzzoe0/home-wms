@@ -1,0 +1,119 @@
+<view class="page safe-bottom">
+  <view class="list-head">
+    <view>
+      <view class="list-head__path">首页 > 库存</view>
+      <view class="list-head__title">库存列表</view>
+    </view>
+    <view class="list-head__actions">
+      <view class="list-head__filter" data-testid="btn-open-filter" bindtap="openFilterPanel">筛选</view>
+    </view>
+  </view>
+
+  <view wx:if="{{modeNotice}}" class="card mode-notice">
+    <view class="mode-notice__title">今日异动</view>
+    <view class="mode-notice__desc">{{modeNotice}}</view>
+    <view wx:for="{{recentTransactions}}" wx:key="_id" class="mode-tx">
+      <image class="mode-tx__avatar" src="{{item.operatorAvatar}}" mode="aspectFill" />
+      <text>{{item.operatorText || '未知成员'}}</text>
+      <text> · {{item.typeLabel}}</text>
+      <text wx:if="{{item.itemName}}"> · {{item.itemName}}</text>
+      <text wx:if="{{item.timeText}}"> · {{item.timeText}}</text>
+    </view>
+  </view>
+
+  <view class="search-box card">
+    <input data-testid="input-search-keyword" value="{{keyword}}" focus="{{searchFocus}}" placeholder="搜索名称、分类、位置、备注、平台" confirm-type="search" bindinput="onKeyword" />
+  </view>
+
+  <view wx:if="{{activeFilters.length}}" class="active-chip-row">
+    <view wx:for="{{activeFilters}}" wx:key="label" class="active-chip" data-type="{{item.type}}" data-value="{{item.value}}" bindtap="removeFilter">
+      {{item.label}} ×
+    </view>
+    <view class="active-chip active-chip--clear" bindtap="resetFilters">清除全部</view>
+  </view>
+
+  <view class="summary-row">
+    <view class="summary">{{filtered.length}} 件库存</view>
+    <view class="group-button" bindtap="chooseGroupBy">分组：{{groupByText}}</view>
+  </view>
+
+  <empty-state wx:if="{{!loading && filtered.length === 0}}" title="没找到" desc="换个关键词或筛选条件试试" />
+  <button wx:if="{{!loading && filtered.length === 0 && (activeFilters.length || keyword)}}" class="ghost-button clear-button" bindtap="resetFilters">清除筛选</button>
+
+  <view wx:if="{{groupBy === 'none'}}" wx:for="{{filtered}}" wx:key="_id" class="card item-card" bindtap="openItem" catchlongpress="quickDelete" data-id="{{item._id}}" data-name="{{item.name}}">
+    <image wx:if="{{item.displayPhotoUrl || item.photoUrl || item.imageFileID}}" class="item-card__image" src="{{item.displayPhotoUrl || item.photoUrl || item.imageFileID}}" mode="aspectFill" />
+    <view wx:else class="item-card__placeholder">{{item.category || '物'}}</view>
+    <view class="item-card__body">
+      <view class="item-card__name">{{item.itemName || item.name}}</view>
+      <view class="item-card__meta">
+        <text>{{item.categoryText || item.category || '其他'}}</text>
+        <text wx:if="{{item.locationText || item.location}}"> · {{item.locationText || item.location}}</text>
+        <text> · x{{item.quantity || 0}} {{item.unit || '件'}}</text>
+      </view>
+      <view class="item-card__date">{{item.purchaseDate || '未填日期'}} <text wx:if="{{item.purchasePrice || item.price}}"> · ¥{{item.purchasePrice || item.price}}</text></view>
+      <view class="item-card__status">{{item.usageStatusText}} {{item.secondHandStatusText}}</view>
+    </view>
+    <view wx:if="{{item.expiryTag}}" class="item-card__tag">{{item.expiryTag}}</view>
+    <view wx:if="{{item.canResell || item.isSecondHandable}}" class="item-card__tag item-card__tag--resell">可二手</view>
+  </view>
+
+  <view wx:if="{{groupBy !== 'none'}}" wx:for="{{groupedItems}}" wx:key="groupName" class="group-block">
+    <view class="group-head">{{item.groupName}} <text>{{item.count}} 件</text></view>
+    <view wx:for="{{item.items}}" wx:for-item="stock" wx:key="_id" class="card item-card" bindtap="openItem" catchlongpress="quickDelete" data-id="{{stock._id}}" data-name="{{stock.name}}">
+      <image wx:if="{{stock.displayPhotoUrl || stock.photoUrl || stock.imageFileID}}" class="item-card__image" src="{{stock.displayPhotoUrl || stock.photoUrl || stock.imageFileID}}" mode="aspectFill" />
+      <view wx:else class="item-card__placeholder">{{stock.category || '物'}}</view>
+      <view class="item-card__body">
+        <view class="item-card__name">{{stock.itemName || stock.name}}</view>
+        <view class="item-card__meta">
+          <text>{{stock.categoryText || stock.category || '其他'}}</text>
+          <text wx:if="{{stock.locationText || stock.location}}"> · {{stock.locationText || stock.location}}</text>
+          <text> · x{{stock.quantity || 0}} {{stock.unit || '件'}}</text>
+        </view>
+        <view class="item-card__date">{{stock.purchaseDate || '未填日期'}} <text wx:if="{{stock.purchasePrice || stock.price}}"> · ¥{{stock.purchasePrice || stock.price}}</text></view>
+        <view class="item-card__status">{{stock.usageStatusText}} {{stock.secondHandStatusText}}</view>
+      </view>
+      <view wx:if="{{stock.expiryTag}}" class="item-card__tag">{{stock.expiryTag}}</view>
+      <view wx:if="{{stock.canResell || stock.isSecondHandable}}" class="item-card__tag item-card__tag--resell">可二手</view>
+    </view>
+  </view>
+
+  <view wx:if="{{showFilterPanel}}" class="filter-mask" catchtap="closeFilterPanel"></view>
+  <view wx:if="{{showFilterPanel}}" class="filter-sheet">
+    <view class="filter-sheet__head">
+      <view class="filter-sheet__title">筛选库存</view>
+      <view class="filter-sheet__reset" bindtap="resetFilters">重置</view>
+    </view>
+
+    <view class="filter-section">
+      <view class="filter-section__title">分类</view>
+      <view class="filter-chip-grid">
+        <view class="filter-chip {{category === '' ? 'filter-chip--active' : ''}}" data-category="" bindtap="setCategory">全部分类</view>
+        <view wx:for="{{categories}}" wx:key="*this" class="filter-chip {{category === item ? 'filter-chip--active' : ''}}" data-category="{{item}}" bindtap="setCategory">{{item}}</view>
+      </view>
+    </view>
+
+    <view class="filter-section">
+      <view class="filter-section__title">位置</view>
+      <view class="filter-chip-grid">
+        <view class="filter-chip {{location === '' ? 'filter-chip--active' : ''}}" data-location="" bindtap="setLocation">全部位置</view>
+        <view wx:for="{{locations}}" wx:key="*this" class="filter-chip {{location === item ? 'filter-chip--active' : ''}}" data-location="{{item}}" bindtap="setLocation">{{item}}</view>
+      </view>
+    </view>
+
+    <view class="filter-section">
+      <view class="filter-section__title">状态</view>
+      <view class="filter-chip-grid">
+        <view wx:for="{{statusOptions}}" wx:key="value" class="filter-chip {{status === item.value ? 'filter-chip--active' : ''}}" data-status="{{item.value}}" bindtap="setStatus">{{item.label}}</view>
+      </view>
+    </view>
+
+    <view class="filter-section">
+      <view class="filter-section__title">特殊筛选</view>
+      <view class="filter-chip-grid">
+        <view wx:for="{{specialOptions}}" wx:key="value" class="filter-chip filter-chip--special {{specialFilters.indexOf(item.value) >= 0 ? 'filter-chip--special-active' : ''}}" data-value="{{item.value}}" bindtap="toggleSpecialFilter">{{item.label}}</view>
+      </view>
+    </view>
+
+    <button class="primary-button filter-confirm" bindtap="closeFilterPanel">查看结果</button>
+  </view>
+</view>

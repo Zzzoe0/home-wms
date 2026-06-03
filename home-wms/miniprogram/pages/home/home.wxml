@@ -1,0 +1,179 @@
+<view class="page safe-bottom">
+  <view class="home-pattern home-pattern--left"></view>
+  <view class="home-pattern home-pattern--right"></view>
+
+  <view class="hero sketch-hero">
+    <view>
+      <view class="hero__kicker">{{greeting}}</view>
+      <view class="hero__title">家庭库存管理</view>
+      <view class="hero__subtitle">让生活被你看见</view>
+    </view>
+    <view class="hero__side">
+      <image class="hero__mascot" src="/assets/icons/paw.svg" mode="aspectFit" />
+      <view class="hero__settings" bindtap="goFamily">家庭</view>
+    </view>
+  </view>
+
+  <view class="card current-family" bindtap="switchFamily">
+    <view>
+      <view class="current-family__label">当前家庭</view>
+      <view class="current-family__name">{{familyName || '选择家庭'}}</view>
+    </view>
+    <view class="current-family__action">切换家庭</view>
+  </view>
+
+  <view class="dashboard-grid">
+    <view class="card dash-card" bindtap="goTransactions">
+      <view class="dash-card__label">今日异动</view>
+      <view class="dash-card__num">{{todayTxCount}}</view>
+      <view class="dash-card__unit">次</view>
+    </view>
+    <view class="card dash-card dash-card--warn" data-testid="btn-home-expiry" bindtap="goExpiry">
+      <view class="dash-card__label">临期库存</view>
+      <view class="dash-card__num">{{expiryCount}}</view>
+      <view class="dash-card__unit">件</view>
+    </view>
+    <view class="card dash-card dash-card--safe" data-testid="btn-home-safety" bindtap="goSafety">
+      <view class="dash-card__label">需补货</view>
+      <view class="dash-card__num">{{safetyCount}}</view>
+      <view class="dash-card__unit">类</view>
+    </view>
+    <view class="card dash-card" data-testid="btn-home-idle" bindtap="goIdle">
+      <view class="dash-card__label">闲置二手</view>
+      <view class="dash-card__num">{{idleCount}}</view>
+      <view class="dash-card__unit">件</view>
+    </view>
+    <view class="card dash-card dash-card--wide" bindtap="goAnalytics">
+      <view class="dash-card__label">库存总金额</view>
+      <view class="dash-card__money">{{totalValueText}}</view>
+    </view>
+  </view>
+
+  <button class="primary-button add-button" data-testid="btn-quick-add" bindtap="goAdd">+ 快速新增</button>
+
+  <view class="card search-entry" bindtap="goSearch">
+    <view>
+      <view class="search-entry__title">搜索库存</view>
+      <view class="search-entry__hint">按名称、分类、位置快速查找</view>
+    </view>
+    <view class="search-entry__arrow">›</view>
+  </view>
+
+  <view class="section-head" bindtap="goExpiry">
+    <text>今日提醒</text>
+    <text class="muted">{{loading ? '加载中' : '查看全部'}}</text>
+  </view>
+
+  <empty-state wx:if="{{!loading && todayReminders.length === 0}}" title="暂无待处理" desc="临期、补货、闲置提醒会出现在这里" />
+
+  <view wx:for="{{todayReminders}}" wx:key="index" class="card tx-card" bindtap="openItem" data-id="{{item.item._id}}">
+    <view class="tx-card__badge tx-card__badge--{{item.level === 'danger' ? 'red' : 'orange'}}">{{item.title}}</view>
+    <view class="tx-card__body">
+      <view class="tx-card__name">{{item.item.itemName || item.item.name}}</view>
+      <view class="tx-card__meta">{{item.message}}</view>
+    </view>
+  </view>
+
+  <view class="section-head" bindtap="goTransactions">
+    <text>最近异动</text>
+    <text class="muted">{{loading ? '加载中' : '查看全部'}}</text>
+  </view>
+
+  <empty-state wx:if="{{!loading && recentTransactions.length === 0}}" title="还没有重点异动" desc="这里只展示入库、移位、领用、归还、卖出和盘点记录" />
+
+  <view wx:for="{{recentTransactions}}" wx:key="_id" class="card tx-card" catchlongpress="restoreTransaction" data-id="{{item._id}}" data-type="{{item.transactionType || item.type}}" data-restored="{{item.restoredByTransactionId || item.restoredAt}}">
+    <view class="tx-card__badge tx-card__badge--{{item.typeColor}}">{{item.typeLabel}}</view>
+    <view class="tx-card__body">
+      <view class="tx-card__name">{{item.itemName || '库存记录'}}</view>
+      <view class="tx-card__meta">
+        <text>{{item.category || '其他'}}</text>
+        <text wx:if="{{item.location}}"> · {{item.location}}</text>
+        <text wx:if="{{item.operatorText}}"> · </text>
+        <image wx:if="{{item.operatorText}}" class="tx-card__avatar" src="{{item.operatorAvatar}}" mode="aspectFill" />
+        <text wx:if="{{item.operatorText}}">{{item.operatorText}}</text>
+        <text wx:if="{{item.timeText}}"> · {{item.timeText}}</text>
+        <text wx:if="{{item.restoredText}}"> · {{item.restoredText}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-head section-head--with-action">
+    <view>
+      <text>按品类快速录入</text>
+      <view class="section-hint">常买的东西，少选一步</view>
+    </view>
+  </view>
+
+  <view class="category-grid">
+    <view wx:for="{{categoryCards}}" wx:key="name" class="card category-card" style="background: {{item.color}};" data-category="{{item.name}}" bindtap="addByCategory" catchlongpress="manageCategory">
+      <view class="category-card__icon">
+        <image wx:if="{{item.iconPath}}" src="{{item.iconPath}}" mode="aspectFit" />
+        <text wx:else>{{item.icon}}</text>
+      </view>
+      <view class="category-card__name">{{item.name}}</view>
+      <view class="category-card__hint">{{item.hint}}</view>
+    </view>
+    <view class="card category-card category-card--add" data-testid="btn-home-add-category" bindtap="addCategory">
+      <view class="category-card__icon">+</view>
+      <view class="category-card__name">新增品类</view>
+      <view class="category-card__hint">服饰 / 化妆品</view>
+    </view>
+  </view>
+
+  <view class="section-head section-head--with-action">
+    <view>
+      <text>按位置快速录入</text>
+      <view class="section-hint">先选房间，再选具体存放点</view>
+    </view>
+  </view>
+
+  <view wx:for="{{locationGroups}}" wx:key="room" class="room-block">
+    <view class="room-title">{{item.room}}</view>
+    <view class="location-chip-grid">
+      <view wx:for="{{item.locations}}" wx:for-item="loc" wx:key="name" class="card location-chip" style="background: {{loc.color}};" bindtap="addByLocation" catchlongpress="manageLocation" data-location="{{loc.name}}">
+        <view class="location-chip__icon">
+          <image wx:if="{{loc.photoUrl || loc.imageFileID}}" src="{{loc.photoUrl || loc.imageFileID}}" mode="aspectFill" />
+          <image wx:elif="{{loc.iconPath}}" src="{{loc.iconPath}}" mode="aspectFit" />
+          <text wx:else>{{loc.icon}}</text>
+        </view>
+        <view class="location-chip__body">
+          <view class="location-chip__name">{{loc.name}}</view>
+          <view class="location-chip__meta">{{loc.count}} 件 · 点我新增</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card location-chip location-chip--add" data-testid="btn-home-add-location" bindtap="addLocation">
+    <view class="location-chip__icon">+</view>
+    <view class="location-chip__body">
+      <view class="location-chip__name">新增位置</view>
+      <view class="location-chip__meta">例如：厨房 / 柜子</view>
+    </view>
+  </view>
+
+  <view wx:if="{{locationCards.length}}" class="section-head section-head--with-action" bindtap="goLocations">
+    <view>
+      <text>已有库存位置</text>
+      <view class="section-hint">点位置查看该处库存</view>
+    </view>
+    <text class="muted">查看全部</text>
+  </view>
+
+  <view wx:if="{{locationCards.length}}" class="location-grid">
+    <view wx:for="{{locationCards}}" wx:key="name" class="card location-card" style="background: {{item.color}};" bindtap="openLocation" catchlongpress="manageLocation" data-location="{{item.name}}">
+      <view class="location-card__roof"></view>
+      <view class="location-card__top">
+        <view>
+          <view class="location-card__name">
+            <image wx:if="{{item.photoUrl || item.imageFileID}}" class="location-card__icon-img location-card__icon-img--photo" src="{{item.photoUrl || item.imageFileID}}" mode="aspectFill" />
+            <image wx:elif="{{item.iconPath}}" class="location-card__icon-img" src="{{item.iconPath}}" mode="aspectFit" />
+            <text wx:else class="location-card__icon">{{item.icon}}</text>{{item.name}}
+          </view>
+          <view class="location-card__meta">{{item.room}} · {{item.topCategories || '待整理'}} · {{item.count}} 件</view>
+        </view>
+        <view class="location-card__count">{{item.count}}</view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,101 @@
+<view class="page safe-bottom family-page">
+  <view wx:if="{{required && !family}}" class="required-banner">
+    先创建或加入一个家庭空间，库存才会保存到云端。
+  </view>
+
+  <view wx:if="{{family}}" class="family-hero card">
+    <view class="family-hero__body">
+      <view class="family-hero__label">当前家庭</view>
+      <view class="family-hero__title">{{family.name || '我的家庭'}}</view>
+      <view class="family-hero__desc">正在管理这个家庭的库存、品类和位置配置</view>
+    </view>
+    <view class="family-hero__mark">家</view>
+  </view>
+
+  <view wx:if="{{me}}" class="card profile-card">
+    <image class="profile-card__avatar" src="{{me.avatarUrl || me.avatarPreset || '/assets/icons/avatar-member.svg'}}" mode="aspectFill" />
+    <view class="profile-card__body">
+      <view class="profile-card__name">{{me.displayName || me.nickname || '我'}}</view>
+      <view class="profile-card__meta">{{isAdmin ? '管理员' : '家庭成员'}} · 可自定义头像</view>
+    </view>
+    <button class="profile-card__button" loading="{{avatarUploading}}" bindtap="chooseMyAvatar">换头像</button>
+  </view>
+
+  <view wx:if="{{me}}" class="preset-avatars card">
+    <view class="preset-avatars__title">选择身份头像</view>
+    <view class="preset-avatars__list">
+      <view wx:for="{{avatarPresets}}" wx:key="label" class="preset-avatar" data-path="{{item.path}}" bindtap="choosePresetAvatar">
+        <image src="{{item.path}}" mode="aspectFit" />
+        <view>{{item.label}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{families.length > 1}}" class="section-title">切换家庭</view>
+  <view wx:if="{{families.length > 1}}" class="family-switch-list">
+    <view wx:for="{{families}}" wx:key="familyId" class="card family-switch {{item.active ? 'family-switch--active' : ''}}" data-family-id="{{item.familyId}}" bindtap="switchFamily">
+      <view class="family-switch__body">
+        <view class="family-switch__name">{{item.name}}</view>
+        <view class="family-switch__meta">{{item.role === 'owner' ? '创建者' : '成员'}} · {{item.inviteCode}}</view>
+      </view>
+      <view class="family-switch__tag">{{item.active ? '当前' : '切换'}}</view>
+    </view>
+  </view>
+
+  <view wx:if="{{family}}" class="card invite-card">
+    <view class="invite-card__body">
+      <view class="invite-card__label">家庭邀请码</view>
+      <view class="invite-card__code">{{family.inviteCode || '加载中'}}</view>
+    </view>
+    <button class="invite-card__copy" bindtap="copyInviteCode">复制</button>
+  </view>
+
+  <view wx:if="{{family}}" class="section-title">家庭成员</view>
+  <view wx:if="{{family}}" wx:for="{{members}}" wx:key="_id" class="card member-card">
+    <image class="member-card__avatar" src="{{item.avatarUrl || item.avatarPreset}}" mode="aspectFill" />
+    <view class="member-card__body">
+      <view class="member-card__name">{{item.displayName || '家庭成员'}}</view>
+      <view class="member-card__meta">{{item.role === 'admin' || item.role === 'owner' ? '管理员' : '成员'}} · {{item.shortOpenId}}</view>
+    </view>
+    <button wx:if="{{isAdmin && item.role !== 'admin' && item.role !== 'owner'}}" class="member-card__remove" data-openid="{{item.openId}}" bindtap="removeMember">移除</button>
+  </view>
+
+  <view wx:if="{{family && isAdmin}}" class="section-title">加入申请</view>
+  <empty-state wx:if="{{family && isAdmin && requests.length === 0}}" title="暂无申请" desc="家人输入家庭码后，会出现在这里" />
+  <view wx:if="{{family && isAdmin}}" wx:for="{{requests}}" wx:key="_id" class="card request-card">
+    <image class="member-card__avatar" src="{{item.avatarUrl || '/assets/icons/avatar-member.svg'}}" mode="aspectFill" />
+    <view class="member-card__body">
+      <view class="member-card__name">{{item.nickname || item.displayName || '家庭成员'}}</view>
+      <view class="member-card__meta">申请加入 · {{item.familyCode}}</view>
+    </view>
+    <view class="request-card__actions">
+      <button class="request-card__approve" data-id="{{item._id}}" data-action="approveJoin" bindtap="reviewRequest">通过</button>
+      <button class="request-card__reject" data-id="{{item._id}}" data-action="rejectJoin" bindtap="reviewRequest">拒绝</button>
+    </view>
+  </view>
+
+  <button wx:if="{{family}}" class="primary-button home-button" bindtap="goHome">进入库存</button>
+
+  <view class="section-title">加入其他家庭</view>
+  <view class="card join-card">
+    <input value="{{displayName}}" placeholder="你的家庭昵称，例如：Jing" bindinput="onNameInput" />
+    <input value="{{inviteCode}}" placeholder="输入家人分享的家庭码" bindinput="onInviteInput" />
+    <button class="primary-button" bindtap="joinFamily">提交加入申请</button>
+  </view>
+
+  <view wx:if="{{myRequests.length}}" class="section-title">我的申请</view>
+  <view wx:for="{{myRequests}}" wx:key="_id" class="card member-card">
+    <view class="member-card__body">
+      <view class="member-card__name">{{item.familyCode}}</view>
+      <view class="member-card__meta">等待管理员审核</view>
+    </view>
+  </view>
+
+  <view class="section-title">新建家庭</view>
+  <view class="card join-card">
+    <input value="{{familyName}}" placeholder="家庭名称，例如：上海的家" bindinput="onFamilyNameInput" />
+    <input value="{{displayName}}" placeholder="你的家庭昵称，例如：Jing" bindinput="onNameInput" />
+    <button class="ghost-button" bindtap="createFamily">创建新家庭</button>
+  </view>
+  <view class="tabbar-spacer"></view>
+</view>

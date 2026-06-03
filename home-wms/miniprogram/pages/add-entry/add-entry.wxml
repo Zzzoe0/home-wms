@@ -1,0 +1,40 @@
+<view class="page safe-bottom add-entry-page">
+  <view class="add-hero">
+    <view>
+      <view class="add-hero__title">新增物品</view>
+      <view class="add-hero__desc">手机端先快速录入，细节可以之后慢慢补</view>
+    </view>
+    <image class="add-hero__icon" src="/assets/icons/plus.svg" mode="aspectFit" />
+  </view>
+
+  <view class="entry-grid">
+    <view class="card entry-card entry-card--primary" data-testid="btn-add-entry-quick" bindtap="goQuickAdd">
+      <image src="/assets/icons/box.svg" mode="aspectFit" />
+      <view>
+        <view class="entry-card__title">快速新增</view>
+        <view class="entry-card__desc">名称、照片、分类、位置、数量</view>
+      </view>
+    </view>
+    <view class="card entry-card" data-testid="btn-add-entry-camera" bindtap="goCameraAdd">
+      <image src="/assets/icons/search.svg" mode="aspectFit" />
+      <view>
+        <view class="entry-card__title">拍照新增</view>
+        <view class="entry-card__desc">先拍照，再补信息</view>
+      </view>
+    </view>
+    <view class="card entry-card" data-testid="btn-add-entry-category-manage" bindtap="goCategory">
+      <image src="/assets/icons/paw.svg" mode="aspectFit" />
+      <view>
+        <view class="entry-card__title">按分类维护</view>
+        <view class="entry-card__desc">二级分类、安全库存、补足目标</view>
+      </view>
+    </view>
+    <view class="card entry-card" data-testid="btn-add-entry-location-manage" bindtap="goLocation">
+      <image src="/assets/icons/location.svg" mode="aspectFit" />
+      <view>
+        <view class="entry-card__title">按位置维护</view>
+        <view class="entry-card__desc">房间和具体存放点</view>
+      </view>
+    </view>
+  </view>
+</view>

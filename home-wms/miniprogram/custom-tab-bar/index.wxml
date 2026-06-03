@@ -1,0 +1,13 @@
+<view class="tab-shell">
+  <view class="tab-card">
+    <view wx:for="{{list}}" wx:key="pagePath" class="tab-item {{selected === index ? 'tab-item--active' : ''}} {{item.primary ? 'tab-item--primary' : ''}}" data-index="{{index}}" bindtap="switchTab">
+      <view wx:if="{{item.primary}}" class="tab-plus">
+        <image class="tab-plus__icon" src="{{item.iconPath}}" mode="aspectFit" />
+      </view>
+      <block wx:else>
+        <image class="tab-icon" src="{{item.iconPath}}" mode="aspectFit" />
+        <view class="tab-text">{{item.text}}</view>
+      </block>
+    </view>
+  </view>
+</view>

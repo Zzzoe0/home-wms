@@ -1,0 +1,16 @@
+{
+  "description": "home-wms personal household inventory mini program",
+  "setting": {
+    "urlCheck": true,
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true
+  },
+  "compileType": "miniprogram",
+  "libVersion": "3.7.0",
+  "appid": "wx0954e10e4b21abf8",
+  "projectname": "home-wms",
+  "cloudfunctionRoot": "cloudfunctions/",
+  "miniprogramRoot": "miniprogram/"
+}

@@ -1,0 +1,377 @@
+.family-page {
+  padding-bottom: calc(190rpx + env(safe-area-inset-bottom));
+}
+
+.family-page button {
+  min-width: 0;
+}
+
+.required-banner {
+  margin: 18rpx 0;
+  padding: 18rpx 22rpx;
+  border-radius: 22rpx;
+  background: #fff3d9;
+  color: #8a5f17;
+  font-size: 26rpx;
+  line-height: 1.5;
+}
+
+.family-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 18rpx;
+  padding: 28rpx;
+  gap: 18rpx;
+  background: #eef4ef;
+  border: 2rpx solid #d0ded5;
+}
+
+.family-hero__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.family-hero__label {
+  display: inline-flex;
+  padding: 6rpx 16rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.7);
+  color: #657680;
+  font-size: 22rpx;
+  font-weight: 800;
+}
+
+.family-hero__title {
+  margin-top: 14rpx;
+  color: #26323a;
+  font-size: 44rpx;
+  font-weight: 900;
+  line-height: 1.2;
+  overflow: hidden;
+  word-break: break-all;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.family-hero__desc {
+  margin-top: 10rpx;
+  color: #65717a;
+  font-size: 25rpx;
+  line-height: 1.5;
+}
+
+.family-hero__mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 92rpx;
+  width: 92rpx;
+  height: 92rpx;
+  border-radius: 32rpx;
+  background: #ffffff;
+  color: #637b72;
+  font-size: 38rpx;
+  font-weight: 900;
+}
+
+.invite-card,
+.member-card,
+.request-card,
+.profile-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 18rpx;
+  padding: 24rpx;
+  gap: 18rpx;
+}
+
+.invite-card__body,
+.member-card__body,
+.profile-card__body,
+.family-switch__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.profile-card {
+  background: #fff7e8;
+}
+
+.profile-card__avatar,
+.member-card__avatar {
+  flex: 0 0 72rpx;
+  width: 72rpx;
+  height: 72rpx;
+  border: 4rpx solid #ffffff;
+  border-radius: 999rpx;
+  background: #e8f1df;
+}
+
+.profile-card__avatar {
+  width: 86rpx;
+  height: 86rpx;
+  flex-basis: 86rpx;
+}
+
+.profile-card__name {
+  color: #26323a;
+  font-size: 32rpx;
+  font-weight: 900;
+}
+
+.profile-card__meta {
+  margin-top: 6rpx;
+  color: #7b8794;
+  font-size: 24rpx;
+}
+
+.profile-card__button {
+  flex: 0 0 auto;
+  height: 58rpx;
+  padding: 0 18rpx;
+  border-radius: 999rpx;
+  background: #eef6ef;
+  color: #4f7f54;
+  font-size: 24rpx;
+  font-weight: 900;
+  line-height: 58rpx;
+}
+
+.preset-avatars {
+  margin-top: 14rpx;
+  padding: 20rpx 22rpx;
+}
+
+.preset-avatars__title {
+  color: #52616b;
+  font-size: 24rpx;
+  font-weight: 900;
+}
+
+.preset-avatars__list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14rpx;
+  margin-top: 16rpx;
+}
+
+.preset-avatar {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: 14rpx 8rpx;
+  border-radius: 18rpx;
+  background: #f8f4ed;
+  color: #667268;
+  font-size: 22rpx;
+  font-weight: 800;
+}
+
+.preset-avatar image {
+  width: 64rpx;
+  height: 64rpx;
+  margin-bottom: 8rpx;
+}
+
+.invite-card__label,
+.member-card__meta {
+  color: #7b8794;
+  font-size: 24rpx;
+}
+
+.invite-card__code {
+  margin-top: 8rpx;
+  color: #26323a;
+  font-size: 40rpx;
+  font-weight: 900;
+  letter-spacing: 2rpx;
+  overflow: hidden;
+  word-break: break-all;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+}
+
+.invite-card__copy,
+.member-card__remove {
+  flex: 0 0 auto;
+  height: 58rpx;
+  padding: 0 22rpx;
+  border-radius: 999rpx;
+  background: #ffffff;
+  color: #657680;
+  font-size: 24rpx;
+  line-height: 58rpx;
+}
+
+.section-title {
+  margin: 34rpx 4rpx 14rpx;
+  color: #26323a;
+  font-size: 30rpx;
+  font-weight: 900;
+}
+
+.join-card {
+  padding: 22rpx;
+}
+
+.join-card input {
+  height: 82rpx;
+  margin-bottom: 16rpx;
+  padding: 0 20rpx;
+  border-radius: 20rpx;
+  background: #f5f3f2;
+  font-size: 28rpx;
+  line-height: 82rpx;
+}
+
+.member-card__name {
+  color: #26323a;
+  font-size: 32rpx;
+  font-weight: 900;
+  overflow: hidden;
+  word-break: break-all;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+}
+
+.member-card__remove {
+  color: #c05d68;
+  background: #f7eeef;
+}
+
+.request-card__actions {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 10rpx;
+}
+
+.request-card__approve,
+.request-card__reject {
+  height: 58rpx;
+  padding: 0 18rpx;
+  border-radius: 999rpx;
+  font-size: 24rpx;
+  font-weight: 900;
+  line-height: 58rpx;
+}
+
+.request-card__approve {
+  background: #eef6ef;
+  color: #5d8a60;
+}
+
+.request-card__reject {
+  background: #f8eeee;
+  color: #c05d68;
+}
+
+.family-switch-list {
+  display: grid;
+  gap: 14rpx;
+}
+
+.family-switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22rpx;
+  gap: 16rpx;
+}
+
+.family-switch--active {
+  background: #eef4ef;
+}
+
+.family-switch__name {
+  color: #26323a;
+  font-size: 30rpx;
+  font-weight: 900;
+  overflow: hidden;
+  word-break: break-all;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+}
+
+.family-switch__meta {
+  margin-top: 6rpx;
+  color: #7b8794;
+  font-size: 23rpx;
+  overflow: hidden;
+  word-break: break-all;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+}
+
+.family-switch__tag {
+  flex: 0 0 auto;
+  padding: 8rpx 16rpx;
+  border-radius: 999rpx;
+  background: #ffffff;
+  color: #637b72;
+  font-size: 23rpx;
+  font-weight: 900;
+}
+
+.home-button {
+  margin-top: 24rpx;
+  width: 100%;
+  min-height: 88rpx;
+  height: auto;
+  padding: 18rpx 28rpx;
+  line-height: 1.25;
+  font-size: 30rpx;
+  white-space: normal;
+}
+
+.family-switch--active .family-switch__tag {
+  background: #637b72;
+  color: #ffffff;
+}
+
+.join-card .primary-button,
+.join-card .ghost-button {
+  width: 100%;
+  min-height: 86rpx;
+  height: auto;
+  padding: 18rpx 24rpx;
+  line-height: 1.25;
+  font-size: 30rpx;
+  white-space: normal;
+}
+
+.tabbar-spacer {
+  height: calc(160rpx + env(safe-area-inset-bottom));
+}
+
+@media (max-width: 340px) {
+  .family-page {
+    padding-left: 22rpx;
+    padding-right: 22rpx;
+  }
+
+  .family-hero,
+  .invite-card,
+  .member-card,
+  .request-card,
+  .profile-card,
+  .family-switch,
+  .join-card {
+    padding: 20rpx;
+  }
+
+  .family-hero__mark {
+    flex-basis: 78rpx;
+    width: 78rpx;
+    height: 78rpx;
+    border-radius: 26rpx;
+  }
+}

@@ -1,0 +1,125 @@
+.page-head {
+  margin: 18rpx 4rpx 24rpx;
+}
+
+.page-head__title {
+  color: #26323a;
+  font-size: 44rpx;
+  font-weight: 900;
+}
+
+.page-head__desc {
+  margin-top: 8rpx;
+  color: #748173;
+  font-size: 25rpx;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14rpx;
+}
+
+.stat-card {
+  min-height: 150rpx;
+  padding: 20rpx;
+}
+
+.stat-card__label {
+  color: #6d7873;
+  font-size: 24rpx;
+  font-weight: 800;
+}
+
+.stat-card__value {
+  margin-top: 12rpx;
+  color: #243139;
+  font-size: 44rpx;
+  font-weight: 900;
+}
+
+.stat-card__value text {
+  margin-left: 6rpx;
+  font-size: 22rpx;
+}
+
+.stat-card__delta {
+  margin-top: 8rpx;
+  color: #d16f54;
+  font-size: 22rpx;
+}
+
+.value-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16rpx;
+  padding: 24rpx;
+  background: linear-gradient(135deg, #fffdf7, #eef5e8);
+}
+
+.value-card__label {
+  color: #6d7873;
+  font-size: 24rpx;
+  font-weight: 800;
+}
+
+.value-card__money {
+  margin-top: 10rpx;
+  color: #243139;
+  font-size: 48rpx;
+  font-weight: 900;
+}
+
+.value-card image {
+  width: 96rpx;
+  height: 96rpx;
+}
+
+.chart-card {
+  margin-top: 16rpx;
+  padding: 24rpx 22rpx 20rpx;
+}
+
+.chart-card__title {
+  color: #243139;
+  font-size: 30rpx;
+  font-weight: 900;
+}
+
+.bar-chart {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  height: 220rpx;
+  margin-top: 24rpx;
+  padding-top: 10rpx;
+  border-bottom: 2rpx solid #e8e1d4;
+}
+
+.bar-chart__item {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+.bar-chart__bar {
+  width: 28rpx;
+  border-radius: 999rpx 999rpx 0 0;
+  background: #5a9a59;
+}
+
+.bar-chart__value {
+  margin-top: 8rpx;
+  color: #6d7873;
+  font-size: 20rpx;
+}
+
+.bar-chart__day {
+  margin-top: 8rpx;
+  color: #8b928d;
+  font-size: 20rpx;
+}

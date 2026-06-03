@@ -1,0 +1,148 @@
+.page-head {
+  margin: 18rpx 4rpx 24rpx;
+}
+
+.page-head__title {
+  color: #26323a;
+  font-size: 44rpx;
+  font-weight: 900;
+}
+
+.page-head__desc {
+  margin-top: 8rpx;
+  color: #7b8794;
+  font-size: 26rpx;
+}
+
+.tx-tabs {
+  width: 100%;
+  margin-bottom: 20rpx;
+  white-space: nowrap;
+}
+
+.tx-filter {
+  display: grid;
+  gap: 14rpx;
+  margin-bottom: 18rpx;
+  padding: 18rpx;
+}
+
+.tx-filter input,
+.tx-filter__date {
+  min-height: 70rpx;
+  padding: 0 18rpx;
+  border-radius: 16rpx;
+  background: #f7f4ee;
+  color: #26323a;
+  font-size: 26rpx;
+  line-height: 70rpx;
+}
+
+.tx-filter__clear {
+  height: 60rpx;
+  border-radius: 999rpx;
+  background: #eef6ef;
+  color: #5d8a60;
+  font-size: 24rpx;
+  line-height: 60rpx;
+}
+
+.tx-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 62rpx;
+  margin-right: 12rpx;
+  padding: 0 22rpx;
+  border-radius: 999rpx;
+  background: #fffdf7;
+  color: #65717a;
+  font-size: 24rpx;
+  font-weight: 800;
+}
+
+.tx-tab--active {
+  background: #e8f1df;
+  color: #4f7f54;
+}
+
+.tx-card {
+  margin-bottom: 16rpx;
+  padding: 22rpx;
+}
+
+.tx-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tx-card__type {
+  padding: 8rpx 18rpx;
+  border-radius: 999rpx;
+  color: #ffffff;
+  font-size: 24rpx;
+  font-weight: 900;
+}
+
+.tx-card__type--green {
+  background: #637b72;
+}
+
+.tx-card__type--blue {
+  background: #6f8796;
+}
+
+.tx-card__type--red {
+  background: #c05d68;
+}
+
+.tx-card__type--orange {
+  background: #c7834e;
+}
+
+.tx-card__type--purple {
+  background: #967ab3;
+}
+
+.tx-card__type--gray {
+  background: #8a9398;
+}
+
+.tx-card__time {
+  color: #8a9398;
+  font-size: 24rpx;
+}
+
+.tx-card__name {
+  margin-top: 18rpx;
+  color: #26323a;
+  font-size: 34rpx;
+  font-weight: 900;
+}
+
+.tx-card__meta,
+.tx-card__restored {
+  margin-top: 8rpx;
+  color: #7b8794;
+  font-size: 24rpx;
+}
+
+.tx-card__operator {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.tx-card__avatar {
+  width: 32rpx;
+  height: 32rpx;
+  margin: 0 8rpx 0 2rpx;
+  border-radius: 50%;
+  background: #f1eadf;
+}
+
+.tx-card__restored {
+  color: #637b72;
+  font-weight: 800;
+}

@@ -1,0 +1,53 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/search/search",
+    "pages/add-entry/add-entry",
+    "pages/reminders/reminders",
+    "pages/family/family",
+    "pages/item-form/item-form",
+    "pages/item-detail/item-detail",
+    "pages/transactions/transactions",
+    "pages/locations/locations",
+    "pages/analytics/analytics",
+    "pages/settings/settings"
+  ],
+  "window": {
+    "navigationBarTitleText": "家庭库存管理",
+    "navigationBarBackgroundColor": "#f4f1f2",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#fbf4e6"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#7a8580",
+    "selectedColor": "#4f7f54",
+    "backgroundColor": "#fffdf7",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/search/search",
+        "text": "库存"
+      },
+      {
+        "pagePath": "pages/add-entry/add-entry",
+        "text": "新增"
+      },
+      {
+        "pagePath": "pages/reminders/reminders",
+        "text": "提醒"
+      },
+      {
+        "pagePath": "pages/family/family",
+        "text": "我的"
+      }
+    ]
+  },
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents",
+  "sitemapLocation": "sitemap.json"
+}

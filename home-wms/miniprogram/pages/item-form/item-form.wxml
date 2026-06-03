@@ -1,0 +1,216 @@
+<view class="page safe-bottom form-page">
+  <view wx:if="{{loading}}" class="form-loading card">正在打开表单...</view>
+  <view wx:elif="{{loadError}}" class="form-warning card">{{loadError}}</view>
+
+  <view class="form-title">
+    <view class="form-title__main">{{id ? '编辑物品' : '新增物品'}}</view>
+    <view class="form-title__sub">先快速录入，再把细节补完整</view>
+  </view>
+
+  <view class="photo-panel card">
+    <view class="photo-title">添加照片（最多 6 张）</view>
+    <view class="photo-grid">
+      <view class="photo-add" bindtap="chooseImage">
+        <view class="photo__plus">+</view>
+      </view>
+      <view wx:for="{{form.photoUrls}}" wx:key="*this" class="photo-thumb">
+        <image src="{{item}}" mode="aspectFill" />
+        <view class="photo-remove" data-index="{{index}}" catchtap="removeSavedPhoto">×</view>
+      </view>
+      <view wx:for="{{tempImagePaths}}" wx:key="*this" class="photo-thumb">
+        <image src="{{item}}" mode="aspectFill" />
+        <view class="photo-remove" data-index="{{index}}" catchtap="removeTempPhoto">×</view>
+      </view>
+    </view>
+
+    <view wx:if="{{form.photoUrls.length || tempImagePaths.length}}" class="recognize-actions">
+      <button class="ghost-button recognize-btn" loading="{{recognizing}}" data-mode="item" bindtap="startRecognize">识别物品信息</button>
+      <button class="ghost-button recognize-btn" loading="{{recognizing}}" data-mode="order" bindtap="startRecognize">识别订单信息</button>
+    </view>
+  </view>
+
+  <view class="card form-card">
+    <view class="field">
+      <view class="label">物品名称 *</view>
+      <input data-testid="input-item-name" value="{{form.itemName || form.name}}" placeholder="例如：冻干双拼猫粮" data-field="itemName" bindinput="onInput" />
+    </view>
+
+    <view class="field field-row">
+      <view>
+        <view class="label">一级分类 *</view>
+        <view class="picker-trigger" data-kind="categoryParent" bindtap="openPicker">
+          <view class="picker-value">{{form.categoryLevel1Name || '选择或新增一级分类'}}</view>
+          <view class="picker-arrow">›</view>
+        </view>
+      </view>
+      <view>
+        <view class="label">二级分类 *</view>
+        <view class="picker-trigger" data-kind="categoryChild" bindtap="openPicker">
+          <view class="picker-value">{{form.categoryLevel2Name || form.category || '选择或新增二级分类'}}</view>
+          <view class="picker-arrow">›</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="field field-row">
+      <view>
+        <view class="label">一级位置 *</view>
+        <view class="picker-trigger" data-kind="locationParent" bindtap="openPicker">
+          <view class="picker-value">{{form.locationLevel1Name || '选择或新增一级位置'}}</view>
+          <view class="picker-arrow">›</view>
+        </view>
+      </view>
+      <view>
+        <view class="label">二级位置 *</view>
+        <view class="picker-trigger" data-kind="locationChild" bindtap="openPicker">
+          <view class="picker-value">{{form.locationLevel2Name || form.location || '选择或新增二级位置'}}</view>
+          <view class="picker-arrow">›</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="field field-row">
+      <view>
+        <view class="label">数量 *</view>
+        <input class="number-input" data-testid="input-quantity" type="number" value="{{form.quantity}}" data-field="quantity" bindinput="onInput" />
+      </view>
+      <view>
+        <view class="label">单位</view>
+        <input value="{{form.unit}}" placeholder="件 / 包 / 瓶" data-field="unit" bindinput="onInput" />
+      </view>
+    </view>
+
+    <view class="field field-row">
+      <view>
+        <view class="label">购买日期 *</view>
+        <picker mode="date" value="{{form.purchaseDate}}" bindchange="onDateChange" data-field="purchaseDate">
+          <view class="picker-value">{{form.purchaseDate || '未填写'}}</view>
+        </picker>
+      </view>
+      <view>
+        <view class="label">有效日期</view>
+        <picker mode="date" value="{{form.expiryDate}}" bindchange="onDateChange" data-field="expiryDate">
+          <view class="picker-value">{{form.expiryDate || '未填写'}}</view>
+        </picker>
+      </view>
+    </view>
+
+    <view class="field">
+      <view class="label">价格录入方式</view>
+      <view class="price-mode">
+        <view class="price-mode__item {{form.priceInputMode !== 'unit' ? 'price-mode__item--active' : ''}}" data-mode="total" bindtap="setPriceInputMode">按总价录入</view>
+        <view class="price-mode__item {{form.priceInputMode === 'unit' ? 'price-mode__item--active' : ''}}" data-mode="unit" bindtap="setPriceInputMode">按单价录入</view>
+      </view>
+    </view>
+
+    <view class="field field-row">
+      <view wx:if="{{form.priceInputMode !== 'unit'}}">
+        <view class="label">总金额</view>
+        <input class="number-input" data-testid="input-total-amount" type="digit" value="{{form.totalAmount}}" placeholder="0.00" data-field="totalAmount" bindinput="onInput" />
+      </view>
+      <view wx:else>
+        <view class="label">单价</view>
+        <input class="number-input" data-testid="input-unit-price" type="digit" value="{{form.purchasePrice || form.price}}" placeholder="0.00" data-field="purchasePrice" bindinput="onInput" />
+      </view>
+      <view>
+        <view class="label">购买平台</view>
+        <input value="{{form.purchasePlatform}}" placeholder="京东 / 淘宝 / 盒马" data-field="purchasePlatform" bindinput="onInput" />
+      </view>
+    </view>
+
+    <view wx:if="{{priceSummary}}" class="price-summary">{{priceSummary}}</view>
+
+    <view wx:if="{{form.priceInputMode !== 'unit' && form.purchasePrice}}" class="field">
+      <view class="label">折算单价</view>
+      <view class="picker-value">¥{{form.purchasePrice}} / {{form.unit || '件'}}</view>
+    </view>
+
+    <view wx:if="{{form.priceInputMode === 'unit' && form.totalAmount}}" class="field">
+      <view class="label">合计金额</view>
+      <view class="picker-value">¥{{form.totalAmount}}</view>
+    </view>
+
+    <view class="field field-row">
+      <view>
+        <view class="label">购买人</view>
+        <input value="{{form.buyerName}}" placeholder="妈妈 / 爸爸 / 我" data-field="buyerName" bindinput="onInput" />
+      </view>
+      <view>
+        <view class="label">预计二手价</view>
+        <input type="digit" value="{{form.expectedResellPrice}}" placeholder="0.00" data-field="expectedResellPrice" bindinput="onInput" />
+      </view>
+    </view>
+
+    <view class="field">
+      <view class="label">物品状态</view>
+      <picker mode="selector" range="{{statusLabels}}" value="{{statusIndex}}" bindchange="onStatusChange">
+        <view class="picker-value">{{statusLabels[statusIndex]}}</view>
+      </picker>
+    </view>
+
+    <view class="field switch-field">
+      <view>
+        <view class="label">是否可转卖</view>
+        <view class="hint">闲置时会进入二手提醒</view>
+      </view>
+      <switch checked="{{form.canResell || form.isSecondHandable}}" color="#5d8a60" bindchange="onSecondHandSwitch" />
+    </view>
+
+    <view wx:if="{{form.canResell || form.isSecondHandable}}" class="field">
+      <view class="label">实际卖出价</view>
+      <input type="digit" value="{{form.actualResellPrice}}" placeholder="卖出后再填写" data-field="actualResellPrice" bindinput="onInput" />
+    </view>
+
+    <view class="field">
+      <view class="label">备注</view>
+      <textarea value="{{form.remark || form.note}}" placeholder="规格、保质期、口味、购买原因等" data-field="remark" bindinput="onInput" auto-height />
+    </view>
+  </view>
+
+  <button class="primary-button save-button" data-testid="btn-save-item" loading="{{saving}}" bindtap="save">保存</button>
+
+  <view wx:if="{{pickerSheet.visible}}" class="sheet-mask" catchtap="closePicker"></view>
+  <view wx:if="{{pickerSheet.visible}}" class="picker-sheet">
+    <view class="sheet-head">
+      <view class="sheet-link" bindtap="closePicker">取消</view>
+      <view class="sheet-title">{{pickerSheet.title}}</view>
+      <view class="sheet-link"></view>
+    </view>
+
+    <input class="picker-search" value="{{pickerSheet.keyword}}" placeholder="搜索已有选项，或输入后直接新增" bindinput="onPickerKeyword" />
+
+    <view wx:if="{{pickerSheet.canCreate}}" class="picker-create" bindtap="createPickerOption">
+      <view class="picker-create__tag">+</view>
+      <view>{{pickerSheet.createLabel}}</view>
+    </view>
+
+    <view wx:if="{{pickerSheet.options.length === 0}}" class="picker-empty">{{pickerSheet.emptyText || '暂无选项'}}</view>
+
+    <view wx:for="{{pickerSheet.options}}" wx:key="id" class="picker-option" data-id="{{item.id}}" data-name="{{item.name}}" bindtap="selectPickerOption">
+      <view>
+        <view class="picker-option__name">{{item.name}}</view>
+        <view wx:if="{{item.hint}}" class="picker-option__hint">{{item.hint}}</view>
+      </view>
+      <view class="picker-arrow">›</view>
+    </view>
+  </view>
+
+  <view wx:if="{{recognitionDialog}}" class="sheet-mask" catchtap="closeRecognitionDialog"></view>
+  <view wx:if="{{recognitionDialog}}" class="recognize-sheet">
+    <view class="sheet-head">
+      <view class="sheet-link" bindtap="closeRecognitionDialog">取消</view>
+      <view class="sheet-title">{{recognitionDialog.title}}</view>
+      <view class="sheet-link sheet-link--save" bindtap="applyRecognitionResult">应用</view>
+    </view>
+
+    <view class="recognize-copy">识别结果不会直接覆盖你的输入，可以按项选择后再应用。</view>
+
+    <view wx:for="{{recognitionDialog.fields}}" wx:key="key" class="recognize-field" data-key="{{item.key}}" bindtap="toggleRecognizeField">
+      <view class="recognize-check {{recognitionDialog.selectedKeys[item.key] ? 'recognize-check--active' : ''}}"></view>
+      <view class="recognize-field__body">
+        <view class="recognize-field__label">{{item.label}}</view>
+        <view class="recognize-field__value">{{item.value}}</view>
+      </view>
+    </view>
+  </view>
+</view>

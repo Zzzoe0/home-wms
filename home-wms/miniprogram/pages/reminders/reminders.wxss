@@ -1,0 +1,146 @@
+.reminder-head {
+  margin: 18rpx 4rpx 20rpx;
+}
+
+.reminder-head__title {
+  color: #26323a;
+  font-size: 44rpx;
+  font-weight: 900;
+}
+
+.reminder-head__desc {
+  margin-top: 8rpx;
+  color: #6f7d69;
+  font-size: 25rpx;
+}
+
+.reminder-tabs {
+  width: 100%;
+  margin-bottom: 20rpx;
+  white-space: nowrap;
+}
+
+.reminder-tabs__inner {
+  display: inline-flex;
+  gap: 14rpx;
+  min-width: 960rpx;
+  padding: 4rpx 20rpx 10rpx 2rpx;
+}
+
+.reminder-tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 136rpx;
+  padding: 0 20rpx;
+  height: 64rpx;
+  border-radius: 999rpx;
+  color: #66766b;
+  font-size: 26rpx;
+  font-weight: 700;
+}
+
+.reminder-tab--active {
+  background: #fffdf8;
+  color: #2f6038;
+  box-shadow: inset 0 0 0 2rpx rgba(76, 122, 79, 0.18), 0 8rpx 18rpx rgba(74, 92, 73, 0.08);
+}
+
+.reminder-tab--active::after {
+  content: '';
+  position: absolute;
+  right: 28rpx;
+  bottom: 8rpx;
+  left: 28rpx;
+  height: 5rpx;
+  border-radius: 999rpx;
+  background: #4f8f50;
+}
+
+.reminder-card {
+  display: flex;
+  gap: 18rpx;
+  margin-bottom: 16rpx;
+  padding: 18rpx;
+  background: #fffdf8;
+}
+
+.reminder-card--danger {
+  background: #fff5f2;
+}
+
+.reminder-card--warning {
+  background: #fff8ec;
+}
+
+.reminder-card--info {
+  background: #edf6f5;
+}
+
+.reminder-card__photo {
+  flex: 0 0 auto;
+  width: 132rpx;
+  height: 132rpx;
+  border-radius: 18rpx;
+  background: #f7efe1;
+  border: 2rpx solid rgba(116, 82, 44, 0.08);
+}
+
+.reminder-card__body {
+  min-width: 0;
+  flex: 1;
+}
+
+.reminder-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12rpx;
+}
+
+.reminder-card__name {
+  min-width: 0;
+  overflow: hidden;
+  color: #243139;
+  font-size: 30rpx;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.reminder-card__tag {
+  flex: 0 0 auto;
+  max-width: 152rpx;
+  overflow: hidden;
+  padding: 5rpx 12rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.86);
+  color: #c06e2e;
+  font-size: 22rpx;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.reminder-card__line {
+  margin-top: 8rpx;
+  overflow: hidden;
+  color: #6c7479;
+  font-size: 24rpx;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.reminder-card__message {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  margin-top: 10rpx;
+  padding: 5rpx 12rpx;
+  border-radius: 999rpx;
+  background: rgba(80, 135, 78, 0.1);
+  color: #457245;
+  font-size: 22rpx;
+  font-weight: 800;
+}

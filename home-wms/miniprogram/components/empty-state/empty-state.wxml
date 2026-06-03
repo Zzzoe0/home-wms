@@ -1,0 +1,5 @@
+<view class="empty">
+  <view class="empty__mark"></view>
+  <view class="empty__title">{{title}}</view>
+  <view wx:if="{{desc}}" class="empty__desc">{{desc}}</view>
+</view>

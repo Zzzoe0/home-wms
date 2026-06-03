@@ -1,0 +1,281 @@
+<view class="page safe-bottom detail-page">
+  <image wx:if="{{item.displayPhotoUrl}}" class="cover card" src="{{item.displayPhotoUrl}}" mode="aspectFill" bindtap="chooseDetailPhoto" />
+  <view wx:else class="cover cover--empty card" bindtap="chooseDetailPhoto">
+    <image class="cover-empty__icon" src="/assets/icons/box.svg" mode="aspectFit" />
+    <view>{{imageUploading ? '正在上传...' : '点击上传图片'}}</view>
+  </view>
+
+  <view class="card main-card">
+    <view class="name-row">
+      <view class="name">{{item.itemName || item.name}}</view>
+      <view class="pill">x{{item.quantity || 0}} {{item.unit || '件'}}</view>
+    </view>
+    <view class="meta">
+      <text>{{item.categoryText || item.category || '其他'}}</text>
+      <text wx:if="{{item.locationText || item.location}}"> · {{item.locationText || item.location}}</text>
+    </view>
+    <view class="info-grid">
+      <view>
+        <view class="info-label">购买日期</view>
+        <view class="info-value">{{item.purchaseDate || '未填写'}}</view>
+      </view>
+      <view>
+        <view class="info-label">有效日期</view>
+        <view class="info-value">{{item.expiryDate || '无'}}</view>
+      </view>
+      <view>
+        <view class="info-label">单价</view>
+        <view class="info-value">{{item.priceText || '未填写'}}</view>
+      </view>
+      <view>
+        <view class="info-label">状态</view>
+        <view class="info-value">{{statusLabel}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-title">详细信息</view>
+  <view class="card detail-card">
+    <view wx:for="{{detailRows}}" wx:key="label" class="detail-row">
+      <view class="detail-row__label">{{item.label}}</view>
+      <view class="detail-row__value">{{item.value}}</view>
+    </view>
+  </view>
+
+  <view wx:if="{{reminders.length}}" class="section-title">提醒</view>
+  <view wx:for="{{reminders}}" wx:key="type" class="card reminder reminder--{{item.level}}">
+    <view class="reminder__title">{{item.title}}</view>
+    <view class="reminder__message">{{item.message}}</view>
+  </view>
+
+  <view wx:if="{{zeroStatusWarning}}" class="card reminder reminder--warning">
+    <view class="reminder__title">状态异常</view>
+    <view class="reminder__message">{{zeroStatusWarning}}</view>
+  </view>
+
+  <view class="section-title">库存操作</view>
+  <view class="card status-card">
+    <view class="status-row">
+      <view>
+        <view class="status-row__label">当前状态</view>
+        <view class="status-row__value">{{statusLabel}}</view>
+      </view>
+      <picker mode="selector" range="{{statusLabels}}" value="{{statusIndex}}" bindchange="changeStatus">
+        <view class="ghost-button small-button">调整</view>
+      </picker>
+    </view>
+    <view wx:if="{{item.canResell || item.isSecondHandable}}" class="status-row">
+      <view>
+        <view class="status-row__label">二手预估</view>
+        <view class="status-row__value">{{item.expectedResellPrice ? '¥' + item.expectedResellPrice : '未填写'}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{item.remark || item.note}}" class="section-title">备注</view>
+  <view wx:if="{{item.remark || item.note}}" class="card note">{{item.remark || item.note}}</view>
+
+  <view class="section-title">异动流水</view>
+  <empty-state wx:if="{{transactions.length === 0}}" title="暂无异动" desc="新增、领用、还原都会记录在这里" />
+  <view wx:for="{{transactions}}" wx:key="_id" class="card tx-row">
+    <view>
+      <view class="tx-row__title">{{item.typeLabel}}</view>
+      <view class="tx-row__meta">
+        <image class="tx-row__avatar" src="{{item.operatorAvatar}}" mode="aspectFill" />
+        <text>{{item.operatorText || '未知成员'}} · {{item.timeText}} · {{item.beforeQty}} → {{item.afterQty}}</text>
+        <text wx:if="{{item.reason}}"> · {{item.reason}}</text>
+      </view>
+    </view>
+    <button wx:if="{{item.transactionType === 'consume' && item.availableRestoreQty > 0}}" class="tx-row__restore" data-id="{{item._id}}" bindtap="restoreConsume">还原</button>
+    <view wx:if="{{item.restoredText}}" class="tx-row__done">{{item.restoredText}}</view>
+  </view>
+
+  <view class="fixed-bottom-action">
+    <button class="primary-button action-button action-button--main {{item.quantity <= 0 ? 'button-disabled' : ''}}" data-testid="btn-consume-item" disabled="{{item.quantity <= 0}}" bindtap="openConsume">{{item.quantity <= 0 ? '不可领用' : '领用'}}</button>
+    <button class="ghost-button" data-testid="btn-edit-item" bindtap="edit">编辑</button>
+    <button class="ghost-button" data-testid="btn-more-actions" bindtap="moreActions">更多</button>
+  </view>
+
+  <view class="bottom-safe-spacer"></view>
+
+  <view wx:if="{{showConsume}}" class="sheet-mask" catchtap="closeConsume"></view>
+  <view wx:if="{{showConsume}}" class="consume-sheet">
+    <view class="sheet-head">
+      <view class="sheet-link" bindtap="closeConsume">取消</view>
+      <view class="sheet-title">领用物品</view>
+      <view class="sheet-link sheet-link--save" data-testid="btn-save-consume" bindtap="saveConsume">保存</view>
+    </view>
+
+    <view class="consume-item-card">
+      <image wx:if="{{item.photoUrl || item.imageFileID}}" class="consume-item-card__img" src="{{item.photoUrl || item.imageFileID}}" mode="aspectFill" />
+      <view wx:else class="consume-item-card__img consume-item-card__img--empty">{{item.categoryLevel2Name || item.category || '物'}}</view>
+      <view class="consume-item-card__body">
+        <view class="consume-summary__name">{{item.itemName || item.name}}</view>
+        <view class="consume-summary__meta">当前库存：{{item.quantity || 0}} {{item.unit || '件'}}</view>
+        <view class="consume-summary__meta">存放位置：{{item.locationText || item.location || '未填写'}}</view>
+      </view>
+    </view>
+
+    <view class="consume-field">
+      <view class="consume-field__label">领用数量</view>
+      <input data-testid="input-consume-quantity" type="number" value="{{consumeForm.quantity}}" data-field="quantity" bindinput="onConsumeInput" />
+    </view>
+
+    <picker mode="date" value="{{consumeForm.transactionDate}}" bindchange="onConsumeDate">
+      <view class="consume-field">
+        <view class="consume-field__label">领用日期</view>
+        <view class="consume-field__value">{{consumeForm.transactionDate}}</view>
+      </view>
+    </picker>
+
+    <view class="consume-field consume-field--textarea">
+      <view class="consume-field__label">用途</view>
+      <textarea value="{{consumeForm.reason}}" placeholder="日常消耗、卖掉了、送人了、扔掉了..." data-field="reason" bindinput="onConsumeInput" auto-height />
+    </view>
+
+    <view class="consume-field consume-field--textarea">
+      <view class="consume-field__label">备注</view>
+      <textarea value="{{consumeForm.note}}" placeholder="例如：给妈妈拿走、过期丢弃前先记录..." data-field="note" bindinput="onConsumeInput" auto-height />
+    </view>
+
+    <view class="consume-result">
+      <view>
+        <view class="consume-result__label">领用后库存</view>
+        <view class="consume-result__value">{{consumeAfterQty}} {{item.unit || '件'}}</view>
+      </view>
+      <view>
+        <view class="consume-result__label">领用人</view>
+        <view class="consume-result__value">{{consumeUser}}</view>
+      </view>
+      <view>
+        <view class="consume-result__label">领用时间</view>
+        <view class="consume-result__value">{{consumeForm.transactionDate}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{showRestoreList}}" class="sheet-mask" catchtap="closeRestoreList"></view>
+  <view wx:if="{{showRestoreList}}" class="consume-sheet">
+    <view class="sheet-head">
+      <view class="sheet-link" bindtap="closeRestoreList">取消</view>
+      <view class="sheet-title">选择领用流水</view>
+      <view class="sheet-link"></view>
+    </view>
+
+    <view wx:for="{{restoreCandidates}}" wx:key="_id" class="restore-row card" data-id="{{item._id}}" bindtap="openRestoreForm">
+      <view>
+        <view class="restore-row__title">{{item.timeText}} · 领用 {{item.transactionQty || item.quantity}}</view>
+        <view class="restore-row__meta">已还原 {{item.restoredQty || 0}} · 可还原 {{item.availableRestoreQty}}</view>
+        <view wx:if="{{item.reason || item.note}}" class="restore-row__meta">{{item.reason || item.note}}</view>
+      </view>
+      <view class="restore-row__action">还原</view>
+    </view>
+  </view>
+
+  <view wx:if="{{showRestoreForm}}" class="sheet-mask" catchtap="closeRestoreForm"></view>
+  <view wx:if="{{showRestoreForm}}" class="consume-sheet">
+    <view class="sheet-head">
+      <view class="sheet-link" bindtap="closeRestoreForm">取消</view>
+      <view class="sheet-title">领用还原</view>
+      <view class="sheet-link sheet-link--save" bindtap="submitRestore">确认</view>
+    </view>
+
+    <view class="consume-result">
+      <view>
+        <view class="consume-result__label">原领用数量</view>
+        <view class="consume-result__value">{{restoreForm.originalQty}}</view>
+      </view>
+      <view>
+        <view class="consume-result__label">已还原数量</view>
+        <view class="consume-result__value">{{restoreForm.restoredQty}}</view>
+      </view>
+      <view>
+        <view class="consume-result__label">可还原数量</view>
+        <view class="consume-result__value">{{restoreForm.availableQty}}</view>
+      </view>
+    </view>
+
+    <view class="consume-field">
+      <view class="consume-field__label">本次还原数量</view>
+      <input type="number" value="{{restoreForm.quantity}}" data-field="quantity" bindinput="onRestoreInput" />
+    </view>
+
+    <view class="consume-field consume-field--textarea">
+      <view class="consume-field__label">还原原因</view>
+      <textarea value="{{restoreForm.reason}}" placeholder="例如：误领用，退回库存" data-field="reason" bindinput="onRestoreInput" auto-height />
+    </view>
+  </view>
+
+  <view wx:if="{{showSellForm}}" class="sheet-mask" catchtap="closeSellForm"></view>
+  <view wx:if="{{showSellForm}}" class="consume-sheet">
+    <view class="sheet-head">
+      <view class="sheet-link" bindtap="closeSellForm">取消</view>
+      <view class="sheet-title">卖出物品</view>
+      <view class="sheet-link sheet-link--save" bindtap="submitSell">确认</view>
+    </view>
+
+    <view class="consume-item-card">
+      <image wx:if="{{item.displayPhotoUrl}}" class="consume-item-card__img" src="{{item.displayPhotoUrl}}" mode="aspectFill" />
+      <view wx:else class="consume-item-card__img consume-item-card__img--empty">{{item.categoryLevel2Name || item.category || '物'}}</view>
+      <view class="consume-item-card__body">
+        <view class="consume-summary__name">{{item.itemName || item.name}}</view>
+        <view class="consume-summary__meta">当前库存：{{item.quantity || 0}} {{item.unit || '件'}}</view>
+      </view>
+    </view>
+
+    <view class="consume-field">
+      <view class="consume-field__label">卖出数量</view>
+      <input type="number" value="{{sellForm.quantity}}" data-field="quantity" bindinput="onSellInput" />
+    </view>
+    <view class="consume-field">
+      <view class="consume-field__label">实际卖出价格</view>
+      <input type="digit" value="{{sellForm.actualResellPrice}}" placeholder="0.00" data-field="actualResellPrice" bindinput="onSellInput" />
+    </view>
+    <view class="consume-field consume-field--textarea">
+      <view class="consume-field__label">售卖平台/备注</view>
+      <textarea value="{{sellForm.remark}}" placeholder="例如：闲鱼卖出，买家已自提" data-field="remark" bindinput="onSellInput" auto-height />
+    </view>
+  </view>
+
+  <view wx:if="{{showExpireForm}}" class="sheet-mask" catchtap="closeExpireForm"></view>
+  <view wx:if="{{showExpireForm}}" class="consume-sheet">
+    <view class="sheet-head">
+      <view class="sheet-link" bindtap="closeExpireForm">取消</view>
+      <view class="sheet-title">过期处理</view>
+      <view class="sheet-link sheet-link--save" bindtap="submitExpire">确认</view>
+    </view>
+
+    <view class="consume-field">
+      <view class="consume-field__label">处理数量</view>
+      <input type="number" value="{{expireForm.quantity}}" data-field="quantity" bindinput="onExpireInput" />
+    </view>
+    <view class="consume-field consume-field--textarea">
+      <view class="consume-field__label">处理原因</view>
+      <textarea value="{{expireForm.reason}}" placeholder="例如：已过期丢弃、变质处理" data-field="reason" bindinput="onExpireInput" auto-height />
+    </view>
+  </view>
+
+  <view wx:if="{{showAdjustQtyForm}}" class="sheet-mask" catchtap="closeAdjustQtyForm"></view>
+  <view wx:if="{{showAdjustQtyForm}}" class="consume-sheet">
+    <view class="sheet-head">
+      <view class="sheet-link" bindtap="closeAdjustQtyForm">取消</view>
+      <view class="sheet-title">数量调整</view>
+      <view class="sheet-link sheet-link--save" bindtap="submitAdjustQty">确认</view>
+    </view>
+
+    <view class="consume-result">
+      <view>
+        <view class="consume-result__label">当前数量</view>
+        <view class="consume-result__value">{{adjustQtyForm.currentQty}} {{item.unit || '件'}}</view>
+      </view>
+    </view>
+    <view class="consume-field">
+      <view class="consume-field__label">调整后数量</view>
+      <input type="number" value="{{adjustQtyForm.afterQty}}" data-field="afterQty" bindinput="onAdjustQtyInput" />
+    </view>
+    <view class="consume-field consume-field--textarea">
+      <view class="consume-field__label">调整原因</view>
+      <textarea value="{{adjustQtyForm.reason}}" placeholder="例如：盘点差异、漏记、重复录入修正" data-field="reason" bindinput="onAdjustQtyInput" auto-height />
+    </view>
+  </view>
+</view>

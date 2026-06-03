@@ -1,0 +1,24 @@
+<view class="page safe-bottom">
+  <view class="page-head">
+    <view>
+      <view class="page-head__title">存放位置</view>
+      <view class="page-head__desc">按房间和柜位查看家里的库存</view>
+    </view>
+    <view class="page-head__action" bindtap="manage">管理位置</view>
+  </view>
+
+  <empty-state wx:if="{{!loading && locations.length === 0}}" title="暂无位置" desc="先维护厨房、冰箱、储物柜这些位置" />
+
+  <view wx:for="{{locations}}" wx:key="name" class="card location-row" style="background: {{item.color}};" bindtap="openLocation" data-location="{{item.name}}">
+    <view class="location-row__icon">
+      <image wx:if="{{item.photoUrl || item.imageFileID}}" src="{{item.photoUrl || item.imageFileID}}" mode="aspectFill" />
+      <image wx:elif="{{item.iconPath}}" src="{{item.iconPath}}" mode="aspectFit" />
+      <text wx:else>{{item.icon || '⌂'}}</text>
+    </view>
+    <view class="location-row__body">
+      <view class="location-row__name">{{item.name}}</view>
+      <view class="location-row__meta">{{item.room}} · {{item.hint}}</view>
+    </view>
+    <view class="location-row__count">{{item.count}} 件</view>
+  </view>
+</view>

@@ -1,0 +1,267 @@
+<view class="page safe-bottom settings-page">
+  <view class="title-area">
+    <view class="title-area__kicker">Customize</view>
+    <view class="title-area__title">自定义图标和颜色</view>
+    <view class="title-area__desc">给常用分类和位置挑一个容易记住的小标记</view>
+  </view>
+
+  <view class="tabs card">
+    <view class="tab {{tab === 'category' ? 'tab--active' : ''}}" data-tab="category" bindtap="switchTab">品类</view>
+    <view class="tab {{tab === 'location' ? 'tab--active' : ''}}" data-tab="location" bindtap="switchTab">位置</view>
+  </view>
+
+  <view class="manage-actions">
+    <button class="ghost-button" data-testid="btn-add-parent" bindtap="addParent">新增一级{{tab === 'category' ? '分类' : '位置'}}</button>
+    <button class="primary-button" data-testid="btn-add-child" bindtap="addChild">新增二级{{tab === 'category' ? '分类' : '位置'}}</button>
+  </view>
+
+  <view class="section-title">一级{{tab === 'category' ? '分类' : '位置'}}</view>
+  <view class="parent-grid">
+    <view wx:if="{{tab === 'category'}}" class="card parent-card parent-card--add" data-testid="btn-add-parent-category" bindtap="addParent">
+      <view class="parent-card__icon parent-card__icon--add">+</view>
+      <view class="parent-card__name">新增一级分类</view>
+    </view>
+    <view wx:if="{{tab === 'category'}}" wx:for="{{categoryParents}}" wx:key="_id" class="card parent-card" bindtap="editParent" data-id="{{item._id}}" data-name="{{item.name}}" data-icon="{{item.icon}}" data-icon-path="{{item.iconPath}}" data-color="{{item.color}}">
+      <view class="parent-card__icon" style="background: {{item.color}};">
+        <image wx:if="{{item.iconPath}}" src="{{item.iconPath}}" mode="aspectFit" />
+        <text wx:else>图</text>
+      </view>
+      <view class="parent-card__name">{{item.name}}</view>
+    </view>
+    <view wx:if="{{tab === 'location'}}" class="card parent-card parent-card--add" data-testid="btn-add-parent-location" bindtap="addParent">
+      <view class="parent-card__icon parent-card__icon--add">+</view>
+      <view class="parent-card__name">新增一级位置</view>
+    </view>
+    <view wx:if="{{tab === 'location'}}" wx:for="{{locationParents}}" wx:key="_id" class="card parent-card" bindtap="editParent" data-id="{{item._id}}" data-name="{{item.name}}" data-icon="{{item.icon}}" data-icon-path="{{item.iconPath}}" data-color="{{item.color}}" data-photo-url="{{item.photoUrl}}" data-image-file-id="{{item.imageFileID}}" data-length-cm="{{item.lengthCm}}" data-width-cm="{{item.widthCm}}" data-height-cm="{{item.heightCm}}" data-max-weight-kg="{{item.maxWeightKg}}" data-storage-type="{{item.storageType}}" data-storage-note="{{item.storageNote}}">
+      <view class="parent-card__icon" style="background: {{item.color}};">
+        <image wx:if="{{item.photoUrl || item.imageFileID}}" src="{{item.photoUrl || item.imageFileID}}" mode="aspectFill" />
+        <image wx:elif="{{item.iconPath}}" src="{{item.iconPath}}" mode="aspectFit" />
+        <text wx:else>图</text>
+      </view>
+      <view class="parent-card__name">{{item.name}}</view>
+    </view>
+  </view>
+
+  <view class="section-title">二级{{tab === 'category' ? '分类' : '位置'}}</view>
+  <view wx:if="{{tab === 'category'}}" class="option-grid">
+    <view class="card option-card option-card--add" data-testid="btn-add-child-category" bindtap="addChild">
+      <view class="option-card__icon option-card__icon--add">+</view>
+      <view class="option-card__body">
+        <view class="option-card__name">新增二级分类</view>
+        <view class="option-card__hint">设置安全库存、补货目标和图标</view>
+      </view>
+    </view>
+    <view wx:for="{{categories}}" wx:key="name" class="card option-card" bindtap="editOption" data-id="{{item._id}}" data-name="{{item.name}}" data-parent-id="{{item.parentId}}" data-parent-name="{{item.parentName}}" data-icon="{{item.icon}}" data-icon-path="{{item.iconPath}}" data-color="{{item.color}}" data-safety-stock="{{item.safetyStockQty || item.safetyStock}}" data-target-stock="{{item.targetStockQty || item.targetStock}}" data-default-unit="{{item.defaultUnit}}" data-default-expiry-warning-days="{{item.defaultExpiryWarningDays || item.defaultExpiryReminderDays}}" data-enable-expiry-warning="{{item.enableExpiryWarning}}">
+      <view class="option-card__icon" style="background: {{item.color}};">
+        <image wx:if="{{item.iconPath}}" src="{{item.iconPath}}" mode="aspectFit" />
+        <text wx:else>图</text>
+      </view>
+      <view class="option-card__body">
+        <view class="option-card__name">{{item.name}}</view>
+        <view class="option-card__hint">{{categoryCounts[item.name] || 0}} 件库存 · 警戒 {{item.safetyStock || 0}}</view>
+      </view>
+      <button class="option-card__delete" catchtap="removeOption" data-name="{{item.name}}">删除</button>
+    </view>
+  </view>
+
+  <view wx:if="{{tab === 'location'}}" class="option-grid">
+    <view class="card option-card option-card--add" data-testid="btn-add-child-location" bindtap="addChild">
+      <view class="option-card__icon option-card__icon--add">+</view>
+      <view class="option-card__body">
+        <view class="option-card__name">新增二级位置</view>
+        <view class="option-card__hint">设置具体存放点、图标和空间信息</view>
+      </view>
+    </view>
+    <view wx:for="{{locations}}" wx:key="name" class="card option-card" bindtap="editOption" data-id="{{item._id}}" data-name="{{item.name}}" data-parent-id="{{item.parentId}}" data-parent-name="{{item.parentName}}" data-room="{{item.room}}" data-icon="{{item.icon}}" data-icon-path="{{item.iconPath}}" data-color="{{item.color}}" data-photo-url="{{item.photoUrl}}" data-image-file-id="{{item.imageFileID}}" data-length-cm="{{item.lengthCm}}" data-width-cm="{{item.widthCm}}" data-height-cm="{{item.heightCm}}" data-max-weight-kg="{{item.maxWeightKg}}" data-storage-type="{{item.storageType}}" data-storage-note="{{item.storageNote}}">
+      <view class="option-card__icon" style="background: {{item.color}};">
+        <image wx:if="{{item.photoUrl || item.imageFileID}}" src="{{item.photoUrl || item.imageFileID}}" mode="aspectFill" />
+        <image wx:elif="{{item.iconPath}}" src="{{item.iconPath}}" mode="aspectFit" />
+        <text wx:else>图</text>
+      </view>
+      <view class="option-card__body">
+        <view class="option-card__name">{{item.name}}</view>
+        <view class="option-card__hint">{{item.room || '未分房间'}} · {{locationCounts[item.name] || 0}} 件库存</view>
+      </view>
+      <button class="option-card__delete" catchtap="removeOption" data-name="{{item.name}}">删除</button>
+    </view>
+  </view>
+
+  <view wx:if="{{showEditor}}" class="sheet-mask" catchtap="cancelEditor"></view>
+  <view wx:if="{{showEditor}}" class="editor-sheet">
+    <view class="sheet-head">
+      <view class="sheet-link" bindtap="cancelEditor">取消</view>
+      <view class="sheet-title">{{editorTitle}}</view>
+      <view class="sheet-link sheet-link--save" data-testid="btn-save-category" bindtap="saveDraft">保存</view>
+    </view>
+
+    <input class="name-input" data-testid="input-option-name" value="{{draft.name}}" placeholder="{{tab === 'category' ? '品类名称' : '位置名称'}}" bindinput="onNameInput" />
+
+    <view wx:if="{{tab === 'location'}}" class="location-photo">
+      <view class="location-photo__preview" bindtap="chooseLocationPhoto">
+        <image wx:if="{{draft.photoUrl || draft.imageFileID}}" src="{{draft.photoUrl || draft.imageFileID}}" mode="aspectFill" />
+        <view wx:else class="location-photo__empty">添加位置照片</view>
+      </view>
+      <view>
+        <view class="location-photo__title">位置照片</view>
+        <view class="location-photo__hint">例如冰箱层、洗漱柜、储物箱</view>
+        <button wx:if="{{draft.photoUrl || draft.imageFileID}}" class="ghost-button location-photo__remove" bindtap="removeLocationPhoto">移除照片</button>
+      </view>
+    </view>
+
+    <picker wx:if="{{draft.level !== 1}}" mode="selector" range="{{parentNames}}" value="{{roomIndex}}" bindchange="onRoomChange">
+      <view class="room-picker">
+        <view>
+          <view class="room-picker__label">{{tab === 'category' ? '上级分类' : '上级位置'}}</view>
+          <view class="room-picker__value">{{draft.parentName || parentNames[0]}}</view>
+        </view>
+        <view class="room-picker__arrow">›</view>
+      </view>
+    </picker>
+
+    <view wx:if="{{tab === 'location'}}" class="space-section">
+      <view class="space-section__head" bindtap="toggleSpaceSection">
+        <view>
+          <view class="space-section__title">空间信息</view>
+          <view class="space-section__hint">为后续 AI 收纳规划预留尺寸字段</view>
+        </view>
+        <view class="room-picker__arrow">{{showSpaceInfo ? '⌃' : '⌄'}}</view>
+      </view>
+
+      <view wx:if="{{showSpaceInfo}}">
+        <view class="space-grid">
+          <view class="space-field">
+            <view class="space-field__label">长 cm</view>
+            <input class="space-field__input" type="digit" value="{{draft.lengthCm}}" data-field="lengthCm" bindinput="onDraftInput" />
+          </view>
+          <view class="space-field">
+            <view class="space-field__label">宽 cm</view>
+            <input class="space-field__input" type="digit" value="{{draft.widthCm}}" data-field="widthCm" bindinput="onDraftInput" />
+          </view>
+          <view class="space-field">
+            <view class="space-field__label">高 cm</view>
+            <input class="space-field__input" type="digit" value="{{draft.heightCm}}" data-field="heightCm" bindinput="onDraftInput" />
+          </view>
+          <view class="space-field">
+            <view class="space-field__label">最大承重 kg</view>
+            <input class="space-field__input" type="digit" value="{{draft.maxWeightKg}}" data-field="maxWeightKg" bindinput="onDraftInput" />
+          </view>
+        </view>
+
+        <picker mode="selector" range="{{storageTypeLabels}}" value="{{storageTypeIndex}}" bindchange="onStorageTypeChange">
+          <view class="room-picker">
+            <view>
+              <view class="room-picker__label">存储类型</view>
+              <view class="room-picker__value">{{storageTypeLabels[storageTypeIndex]}}</view>
+            </view>
+            <view class="room-picker__arrow">›</view>
+          </view>
+        </picker>
+
+        <view class="safety-field">
+          <view>
+            <view class="safety-field__label">空间备注</view>
+            <view class="safety-field__hint">例如深抽、窄缝、高频区、需防潮</view>
+          </view>
+          <input class="safety-field__input safety-field__input--wide" value="{{draft.storageNote}}" data-field="storageNote" bindinput="onDraftInput" />
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{tab === 'category' && draft.level !== 1}}" class="safety-field">
+      <view>
+        <view class="safety-field__label">安全库存警戒值</view>
+        <view class="safety-field__hint">填 0 表示不提醒补货</view>
+      </view>
+      <input class="safety-field__input" data-testid="input-safety-stock" type="number" value="{{draft.safetyStock}}" bindinput="onSafetyStockInput" />
+    </view>
+
+    <view wx:if="{{tab === 'category' && draft.level !== 1}}" class="safety-field">
+      <view>
+        <view class="safety-field__label">补足目标量</view>
+        <view class="safety-field__hint">用于计算建议补货量</view>
+      </view>
+      <input class="safety-field__input" data-testid="input-target-stock" type="number" value="{{draft.targetStock}}" bindinput="onTargetStockInput" />
+    </view>
+
+    <view wx:if="{{tab === 'category' && draft.level !== 1}}" class="safety-field">
+      <view>
+        <view class="safety-field__label">默认单位</view>
+        <view class="safety-field__hint">例如：包 / 瓶 / 件</view>
+      </view>
+      <input class="safety-field__input" value="{{draft.defaultUnit}}" bindinput="onDefaultUnitInput" />
+    </view>
+
+    <view wx:if="{{tab === 'category' && draft.level !== 1}}" class="safety-field">
+      <view>
+        <view class="safety-field__label">启用临期提醒</view>
+        <view class="safety-field__hint">关闭后该分类默认不提醒效期</view>
+      </view>
+      <switch checked="{{draft.expiryReminderEnabled}}" color="#5d8a60" bindchange="onExpiryWarningSwitch" />
+    </view>
+
+    <view wx:if="{{tab === 'category' && draft.level !== 1}}" class="safety-field">
+      <view>
+        <view class="safety-field__label">默认临期天数</view>
+        <view class="safety-field__hint">通常填 30</view>
+      </view>
+      <input class="safety-field__input" type="number" value="{{draft.defaultExpiryReminderDays}}" bindinput="onExpiryDaysInput" />
+    </view>
+
+    <view class="preview-row">
+      <view class="preview-icon" style="background: {{draft.color}};">
+        <image wx:if="{{tab === 'location' && (draft.photoUrl || draft.imageFileID)}}" src="{{draft.photoUrl || draft.imageFileID}}" mode="aspectFill" />
+        <image wx:elif="{{draft.iconPath}}" src="{{draft.iconPath}}" mode="aspectFit" />
+        <text wx:else>图</text>
+      </view>
+      <view>
+        <view class="preview-title">{{draft.name || '未命名'}}</view>
+        <view class="preview-desc">会显示在首页卡片和快速录入里</view>
+      </view>
+    </view>
+
+    <view class="picker-title">选择一个喜欢的图标</view>
+    <view class="icon-grid">
+      <view wx:for="{{icons}}" wx:key="path" class="icon-cell {{draft.iconPath === item.path ? 'icon-cell--active' : ''}}" data-icon="{{item.icon}}" data-path="{{item.path}}" bindtap="chooseIcon">
+        <view class="icon-cell__inner">
+          <image src="{{item.path}}" mode="aspectFit" />
+        </view>
+        <view class="icon-cell__label">{{item.label}}</view>
+      </view>
+    </view>
+
+    <view class="picker-title">选择一个喜欢的颜色</view>
+    <view class="color-grid">
+      <view wx:for="{{colors}}" wx:key="*this" class="color-cell {{draft.color === item ? 'color-cell--active' : ''}}" data-color="{{item}}" bindtap="chooseColor">
+        <view class="color-cell__dot" style="background: {{item}};"></view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{showMerge}}" class="sheet-mask" catchtap="cancelMerge"></view>
+  <view wx:if="{{showMerge}}" class="merge-sheet">
+    <view class="sheet-head">
+      <view class="sheet-link" bindtap="cancelMerge">取消</view>
+      <view class="sheet-title">调整已有库存</view>
+      <view class="sheet-link sheet-link--save" bindtap="confirmMerge">确认</view>
+    </view>
+
+    <view class="merge-copy">
+      <view class="merge-copy__title">
+        {{mergeAction === 'rename' ? '这个名称下已有库存' : '删除前需要处理库存'}}
+      </view>
+      <view class="merge-copy__desc">
+        “{{mergeSource}}”下面还有库存。请选择一个目标，系统会把这些库存批量调整过去。
+      </view>
+    </view>
+
+    <picker mode="selector" range="{{mergeTargets}}" value="{{mergeTargetIndex}}" bindchange="onMergeTargetChange">
+      <view class="merge-picker">
+        <view>
+          <view class="merge-picker__label">并入到</view>
+          <view class="merge-picker__value">{{mergeTarget || '请选择目标'}}</view>
+        </view>
+        <view class="merge-picker__arrow">›</view>
+      </view>
+    </picker>
+  </view>
+</view>

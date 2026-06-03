@@ -1,0 +1,13 @@
+{
+  "name": "home-wms",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "test:e2e": "jest tests/e2e --runInBand",
+    "report:e2e": "node tests/e2e/report-gap.js"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "miniprogram-automator": "^0.12.0"
+  }
+}

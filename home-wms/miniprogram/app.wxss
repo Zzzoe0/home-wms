@@ -1,0 +1,137 @@
+page {
+  min-height: 100vh;
+  background: #fbf4e6;
+  color: #26323a;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+}
+
+view,
+text,
+input,
+textarea,
+button,
+picker,
+switch {
+  box-sizing: border-box;
+}
+
+.page {
+  min-height: 100vh;
+  padding: 28rpx;
+}
+
+.safe-bottom {
+  padding-bottom: calc(154rpx + env(safe-area-inset-bottom));
+}
+
+.card {
+  background: rgba(255, 253, 247, 0.94);
+  border: 2rpx solid #eadfcd;
+  border-radius: 22rpx;
+  box-shadow: 0 10rpx 24rpx rgba(99, 83, 57, 0.08);
+}
+
+.muted {
+  color: #7b8794;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44rpx;
+  padding: 0 18rpx;
+  border-radius: 999rpx;
+  background: #eef5ef;
+  color: #2f5d50;
+  font-size: 24rpx;
+}
+
+.primary-button,
+.ghost-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 18rpx;
+  font-weight: 700;
+}
+
+.input-field {
+  min-height: 82rpx;
+  padding: 0 22rpx;
+  border: 1rpx solid #e4d8c8;
+  border-radius: 20rpx;
+  background: #f7f2ea;
+  color: #26323a;
+  font-size: 28rpx;
+  line-height: 82rpx;
+}
+
+.input-field-placeholder {
+  color: #9a948c;
+}
+
+.primary-button {
+  height: 96rpx;
+  background: #5d9a5c;
+  color: #ffffff;
+  font-size: 32rpx;
+  line-height: 96rpx;
+  box-shadow: 0 10rpx 20rpx rgba(93, 154, 92, 0.2);
+}
+
+.ghost-button {
+  height: 76rpx;
+  border: 1rpx solid #d7d2d6;
+  background: #ffffff;
+  color: #4f7f54;
+  font-size: 28rpx;
+  line-height: 76rpx;
+}
+
+.danger-button {
+  border: 1rpx solid #f1ced0;
+  background: #fff1f1;
+  color: #c24132;
+}
+
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 58rpx;
+  padding: 0 20rpx;
+  border: 1rpx solid #d7d0c4;
+  border-radius: 999rpx;
+  background: #ffffff;
+  color: #52616b;
+  font-size: 25rpx;
+  font-weight: 800;
+}
+
+.filter-chip--active {
+  border-color: #4f7f54;
+  background: #4f7f54;
+  color: #ffffff;
+}
+
+.filter-chip--special-active {
+  border-color: #d59a45;
+  background: #fff0df;
+  color: #b76a24;
+}
+
+.form-card {
+  padding: 24rpx;
+  border: 2rpx solid #eadfcd;
+  border-radius: 22rpx;
+  background: rgba(255, 253, 247, 0.94);
+  box-shadow: 0 10rpx 24rpx rgba(99, 83, 57, 0.08);
+}
+
+.bottom-action-spacer {
+  height: calc(150rpx + env(safe-area-inset-bottom));
+}
+
+button::after {
+  border: 0;
+}
